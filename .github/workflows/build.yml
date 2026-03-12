@@ -1,0 +1,29 @@
+```yaml
+name: build-windows-exe
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: pip install opencv-python mss numpy pyinstaller
+
+    - name: Build exe
+      run: pyinstaller --onefile motion_freeze.py
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: motion-freeze-exe
+        path: dist/motion_freeze.exe
+```
