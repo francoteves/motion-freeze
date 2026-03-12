@@ -1,7 +1,6 @@
-name: build-windows-exe
+name: build-exe
 
-on:
-push:
+on: push
 
 jobs:
 build:
@@ -9,24 +8,18 @@ runs-on: windows-latest
 
 ```
 steps:
-  - uses: actions/checkout@v4
+- uses: actions/checkout@v4
 
-  - name: Install Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.11"
+- uses: actions/setup-python@v5
+  with:
+    python-version: '3.11'
 
-  - name: Install dependencies
-    run: |
-      pip install opencv-python mss numpy pyinstaller
+- run: pip install opencv-python mss numpy pyinstaller
 
-  - name: Build executable
-    run: |
-      pyinstaller --onefile motion_freeze.py
+- run: pyinstaller --onefile motion_freeze.py
 
-  - name: Upload artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: motion-freeze-exe
-      path: dist/motion_freeze.exe
+- uses: actions/upload-artifact@v4
+  with:
+    name: exe
+    path: dist/motion_freeze.exe
 ```
